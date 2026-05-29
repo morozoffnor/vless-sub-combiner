@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/data
+    environment:
+      - ADMIN_SECRET=changeme
+      - DB_PATH=/data/db.sqlite
+      - PORT=8080
+      - STATIC_DIR=/app/static
+    restart: unless-stopped
